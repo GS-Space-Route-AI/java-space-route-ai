@@ -1,0 +1,80 @@
+classDiagram
+    class EquipamentoEspacial {
+        <<abstract>>
+        -int id
+        -String nome
+        -String status
+        +diagnosticar() String
+        +exibirResumo() String
+    }
+
+    class Rastreavel {
+        <<interface>>
+        +obterLocalizacao() String
+        +atualizarLocalizacao(String) void
+    }
+
+    class Monitoravel {
+        <<interface>>
+        +calcularRisco() double
+        +gerarAlerta() String
+    }
+
+    class Satelite {
+        -String orbita
+        -String localizacao
+        -double precisaoSinal
+        +diagnosticar() String
+        +exibirResumo() String
+    }
+
+    class SensorEspacial {
+        -String tipoLeitura
+        -double intensidadeRadiacao
+        -double desvioMeteoros
+        +atualizarLeituras(double, double) void
+        +calcularRisco() double
+        +gerarAlerta() String
+        +diagnosticar() String
+    }
+
+    class Nave {
+        -String nome
+        -double combustivel
+        -double velocidadeMedia
+        +exibirResumo() String
+    }
+
+    class Rota {
+        -String origem
+        -String destino
+        -double distanciaMilhoesKm
+        -double risco
+        -String recomendacao
+        +exibirResumo() String
+    }
+
+    class Alerta {
+        -String nivel
+        -String mensagem
+        +exibir() String
+    }
+
+    class CentralControle {
+        -List~EquipamentoEspacial~ equipamentos
+        -List~Rota~ rotasCalculadas
+        +adicionarEquipamento(EquipamentoEspacial) void
+        +calcularRota(Nave) Rota
+        +calcularRota(Nave, double) Rota
+        +gerarAlertaGeral() Alerta
+        +gerarRelatorio() String
+    }
+
+    EquipamentoEspacial <|-- Satelite
+    EquipamentoEspacial <|-- SensorEspacial
+    Rastreavel <|.. Satelite
+    Monitoravel <|.. SensorEspacial
+    CentralControle o-- EquipamentoEspacial
+    CentralControle o-- Rota
+    CentralControle ..> Nave
+    CentralControle ..> Alerta
